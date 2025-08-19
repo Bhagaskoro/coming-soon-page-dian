@@ -9,6 +9,11 @@ export const waitlistSchema = z.object({
     .min(1, { message: "Email is required." }) // Aturan 1: Tidak boleh kosong
     .email({ message: "Invalid email address." }), // Aturan 2: Harus format email
 
+  // Untuk field 'name':
+  name: z
+    .string() // Harus berupa string
+    .min(1, { message: "Name is required." }), // Aturan 1: Tidak boleh kosong
+
   // For checkbox
   terms: z.literal(true).refine((val) => val === true, {
     message: "You must agree to the Terms & Conditions",
